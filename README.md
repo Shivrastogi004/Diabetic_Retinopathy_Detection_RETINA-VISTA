@@ -1,35 +1,39 @@
-# Diabetic Retinopathy Detection - RETINA-VISTA
+# Retina-Vista: diabetic retinopathy detection
 
-This project leverages deep learning and large language models (LLMs) to detect Diabetic Retinopathy (DR) from retinal images and generate diagnostic reports.
+Upload a retinal photograph and a deep learning model grades the signs of diabetic retinopathy, then suggests a next step.
 
-## 🔍 Features
-- Automatic detection of DR stages using CNNs (e.g., ResNet-50)
-- Image preprocessing using OpenCV (green channel extraction, denoising)
-- Natural Language Explanation using LLM (Hugging Face Transformers)
-- User-friendly interface for image upload and results
-- Supports binary and multi-class DR classification
+> A student research project. It is not a medical device and must not be used for diagnosis.
 
-## 🛠️ Tools & Technologies Used
-- Python
-- PyTorch
-- OpenCV
-- Hugging Face Transformers (LLM)
-- Streamlit / Flask (for deployment)
-- Kaggle EyePACS dataset
+## How it works
 
-## 📁 Project Structure
-- `models/` - Pretrained and fine-tuned models
-- `data/` - Sample images and preprocessed datasets
-- `app.py` - Main application file
-- `utils.py` - Helper functions for preprocessing and model inference
+1. **Prepare:** OpenCV resizes and normalises the image. Experiments also use the green channel and blood-vessel segmentation, where lesions stand out more.
+2. **Classify:** a TensorFlow model picks one of five grades: No DR, Mild, Moderate, Severe or Proliferative DR.
+3. **Explain:** a Flask web app shows the grade with a recommendation.
 
-## 🚀 How to Run
-1. Clone the repository
-2. Install requirements: `pip install -r requirements.txt`
-3. Run the app: `python app.py`
+## Experiments
 
-## 📊 Results
-Achieved [insert accuracy]% accuracy on the test set using ResNet-50 with preprocessing.
+| Notebook | What it tries |
+|:--|:--|
+| [v1](Notebook/diabetic_retinopathy_v1.ipynb) | Transfer learning with ResNet50, VGG16 and InceptionV3 |
+| [v2](Notebook/diabetic_retinopathy_v2.ipynb), [v3](Notebook/diabetic_retinopathy_v3.ipynb) | Further CNN training runs |
+| [v4](Notebook/diabetic_retinopathy_v4.ipynb) | Compares green-channel, vessel-segmentation and combined models |
 
-## 📜 License
-[Insert license type here]
+In v4 the green-channel model did best, with **72% accuracy**. Vessel segmentation alone reached 14% and the combined model 59%, so the simpler input won.
+
+## Built with
+
+Python, TensorFlow and Keras, OpenCV, scikit-learn, Flask
+
+## Run it
+
+```bash
+git clone https://github.com/Shivrastogi004/Diabetic_Retinopathy_Detection_RETINA-VISTA.git
+cd Diabetic_Retinopathy_Detection_RETINA-VISTA
+pip install -r requirements.txt
+```
+
+Trained model files are not in this repository. Train one with the notebooks, set `model_path` and `UPLOAD_FOLDER` in `WEB_APPLICATION/app.py` to your own folders, then run `python WEB_APPLICATION/app.py`.
+
+## Team
+
+Built with teammates; see the [contributors](https://github.com/Shivrastogi004/Diabetic_Retinopathy_Detection_RETINA-VISTA/graphs/contributors).
